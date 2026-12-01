@@ -507,6 +507,9 @@ export async function handleMapSource(deps: Deps, input: MapSourceInput): Promis
     if (!existsSync(source)) {
       throw new DriveliftInputError(`${source} does not exist. A path is mapped by its real location (symlinks resolved, letter case as on disk), so it has to exist. Create the directory first, or map the git remote instead.`);
     }
+    if (!statSync(source).isDirectory()) {
+      throw new DriveliftInputError(`${source} is not a directory, so it would never match: an upload's source is a directory or a git remote, never a file. To get the source that applies, call map_source without source and with the file as path (CLI: run drivelift map <email> without a source in the file's directory).`);
+    }
     if (tooBroadToMap({ key: source })) {
       throw new DriveliftInputError(`${source} is too broad to map: as a prefix it would match almost every file (the filesystem root, the home or temp directory, or one of their parents). Map a git repository or a narrower directory.`);
     }

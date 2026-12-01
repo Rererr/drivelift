@@ -145,7 +145,7 @@ cd ~/work/client-a-repo && drivelift map a@client-a.example
 - **パスの対応づけが重なるときは、長い方が勝つ（最長一致）。** `/work` を A、`/work/clientB` を B に対応づけると、`/work/clientB/x` は B、それ以外の `/work` の下は A になる
 - **ルート（`/`）・ホームディレクトリ・一時ディレクトリ（`/tmp`・`/var/tmp` を含む）と、それらの親は対応づけられない。** 前方一致でほぼ全ファイルが当たるため。ホームを丸ごと git で管理している（dotfiles）場合、その remote も同じ理由で `suggest_map` に出さず、`map` の候補でも対応づけられないと返す。remote を source に明示したときは、作業ディレクトリの git がその remote を指している場合に限り拒否する（それ以外は作業ツリーの広さを知りようがない）
 - **git remote は host 付きで渡す**（`github.com/owner/repo`、または clone の URL）。`owner/repo` だけでは受け付けない。ドットの無い host（社内の git サーバー等）は clone の URL（`git@gitserver:org/repo`・`https://gitserver/org/repo`）で渡す
-- **remote は全体を小文字に揃える。パスは realpath で実際の綴りに揃える。** シンボリックリンクは実体になり、大文字小文字を区別しないファイルシステム（macOS の既定）ではディスク上の綴りになる。存在しないパスは対応づけられない（外すことはできる）
+- **remote は全体を小文字に揃える。パスは realpath で実際の綴りに揃える。** シンボリックリンクは実体になり、大文字小文字を区別しないファイルシステム（macOS の既定）ではディスク上の綴りになる。存在しないパスと、ファイルのパスは対応づけられない（外すことはできる）。到達元はディレクトリか remote で表すので、ファイルのパスを対応づけても、どのアップロードにも当たらない
 - **git が読めないときは、到達元が分からないものとして扱う。** git が入っていない場合や、所有者の違うリポジトリ（dubious ownership）の場合。パスの対応づけには落とさず、アカウントが 2 つ以上あれば拒否する。理由は `status` の `resolved.reason` と拒否の応答に入る
 
 `upload` は次の順でアカウントを決める。

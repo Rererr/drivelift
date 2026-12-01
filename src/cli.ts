@@ -55,9 +55,9 @@ Usage:
       --convert <mode> auto | none | spreadsheet | document | presentation (default auto)
       --json           print the full result as JSON
   drivelift map <email> [source] [--remove]
-                                         map a source (git remote like github.com/org/repo, or an
-                                         absolute path) to an account; without source, print the
-                                         current directory's source and change nothing
+                                         map a source (git remote like github.com/org/repo, or a
+                                         directory's absolute path) to an account; without source,
+                                         print the current directory's source and change nothing
   drivelift --help | --version
 `;
 

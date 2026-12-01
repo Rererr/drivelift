@@ -786,6 +786,20 @@ describe("複数アカウント", () => {
       expect(await handleMapSource(deps, { account: A, source: `${gone}/`, remove: true })).toMatchObject({ state: "removed", sources: [] });
     });
 
+    it("ファイルのパスは対応づけない(到達元はディレクトリか remote で、ファイルのパスはどの鍵にも当たらない)が、外すことはできる", async () => {
+      const { deps } = uploadDeps();
+      const plain = join(dir, "plain");
+      mkdirSync(plain);
+      const csv = join(plain, "r.csv");
+      writeFileSync(csv, "x");
+      await expect(handleMapSource(deps, { account: A, source: csv })).rejects.toThrow(/not a directory/);
+      expect(existsSync(join(dir, "accounts", A, "sources.json"))).toBe(false);
+      // 0.5.1 までに保存された対応づけ: 追加し直しても受けず、外すことはできる
+      saveSources(accountDir(dir, A), [csv]);
+      await expect(handleMapSource(deps, { account: A, source: csv })).rejects.toThrow(/not a directory/);
+      expect(await handleMapSource(deps, { account: A, source: csv, remove: true })).toMatchObject({ state: "removed", sources: [] });
+    });
+
     it("remote を明示しても、cwd の git の鍵と同じで作業ツリーが広すぎれば対応づけない(違う remote は判定できないので受ける)", async () => {
       const home = join(dir, "home");
       mkdirSync(join(home, ".git"), { recursive: true });
