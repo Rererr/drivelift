@@ -92,7 +92,6 @@ MCP サーバーと CLI は同じハンドラ（core.ts）を使う。外部依�
 
 - `drive` スコープの opt-in は不要になった（既存フォルダ・共有ドライブへの書き込みは drive.file で通る）。なお `folder_id` に他人が共有したフォルダを指定すると、そこへファイルを置けること自体は drive.file でも同じなので、description では「利用者が指定した置き先にだけ置く」前提を崩さない
 - pacenote の `/test-report` スキルを rclone 経由から `drivelift upload` に差し替える
-- npm 公開（`drivelift@0`。利用者側は `npx -y drivelift@0` でメジャー固定）
 
 ## 複数アカウント（0.5.0、2026-10-16。承認済み・実装済み）
 
