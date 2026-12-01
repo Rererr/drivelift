@@ -214,7 +214,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
         "Without source it only returns the source for path (default: the server's working directory) and writes nothing — confirm with the user, then call again with that source. remove: true unmaps.",
       inputSchema: z.object({
         account: z.string().min(1).describe("Signed-in account (email). See status → accounts."),
-        source: z.string().min(1).optional().describe("Source to map: a git remote with its host (github.com/owner/repo, or a clone URL) or an existing absolute path. Omit to get the candidate without writing."),
+        source: z.string().min(1).optional().describe("Source to map: a git remote with its host (github.com/owner/repo, or a clone URL) or the absolute path of an existing directory. Omit to get the candidate without writing."),
         path: z.string().min(1).optional().describe("File or directory whose source to compute when source is omitted."),
         remove: z.boolean().optional().describe("Default false. true = remove the mapping."),
       }),
